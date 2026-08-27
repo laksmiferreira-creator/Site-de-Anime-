@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniWorld - O Universo dos Animes</title>
+    <style>
+        /* --- VARIÁVEIS E ESTILOS GERAIS --- */
+        :root {
+            --bg-color: #f4f4f9;
+            --card-bg: #ffffff;
+            --text-color: #2b2d42;
+            --primary-color: #ff4757;
+            --accent-color: #2ed573;
+            --border-color: #e0e0e0;
+            --font-base: 16px;
+        }
+
+        /* Tema Escuro */
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e24;
+            --text-color: #e0e0e0;
+            --primary-color: #ff6b81;
+            --border-color: #333333;
+        }
+
+        html {
+            font-size: var(--font-base);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        /* --- PAINEL DE ACESSIBILIDADE --- */
+        .accessibility-bar {
+            background-color: var(--border-color);
+            padding: 0.5rem 2rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .accessibility-bar button {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .accessibility-bar button:hover {
+            opacity: 0.8;
+        }
+
+        /* --- CABEÇALHO E NAVEGAÇÃO --- */
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- CONTEÚDO PRINCIPAL E POSTAGENS --- */
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .post {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .post img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .post h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        /* --- BOTÕES DE INTERAÇÃO --- */
+        .post-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-like {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-speak {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAINEL DE ACESSIBILIDADE -->
+    <div class="accessibility-bar" aria-label="Painel de Acessibilidade">
+        <span>Acessibilidade:</span>
+        <button onclick="changeFontSize(1)" title="Aumentar Fonte">A+</button>
+        <button onclick="changeFontSize(-1)" title="Diminuir Fonte">A-</button>
+        <button onclick="toggleDarkMode()" title="Alternar Modo Escuro">Modo Escuro 🌓</button>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">
+            <h1>⛩️ AniWorld</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#post1">Postagens</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ÁREA DE CONTEÚDO -->
+    <main id="home">
+
+        <!-- POSTAGEM 1 -->
+        <article class="post" id="post1">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="Desenho no estilo anime mostrando o horizonte da cidade ao entardecer">
+            <h2>A Evolução das Animações Japonesas</h2>
+            <p class="post-text">
+                Os animes deixaram de ser apenas uma forma de entretenimento local no Japão para se tornarem um fenômeno cultural global. Desde as primeiras produções clássicas até o uso moderno de animação digital e modelos 3D, a indústria tem revolucionado a forma de contar histórias. A combinação de enredos profundos, trilhas sonoras marcantes e design visual único atraem milhões de fãs ao redor do mundo.
+            </p>
+            <div class="post-actions">
+                <button class="btn btn-like" onclick="likePost(this)">
+                    ❤️ Curtir (<span class="like-count">0</span>)
+                </button>
+                <button class="btn btn-speak" onclick="speakText(this)">
+                    🔊 Ouvir Postagem
+                </button>
+            </div>
+        </article>
+
+        <!-- POSTAGEM 2 -->
+        <article class="post" id="post2">
+            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="Figura de ação em miniatura inspirada em personagens de anime">
+            <h2>O Impacto do Gênero Shonen na Pop Culture</h2>
+            <p class="post-text">
+                O gênero Shonen é focado em narrativa de ação, superação pessoal e amizade. Títulos de grande sucesso ensinam valores sobre resiliência, trabalho em equipe e busca pelos próprios sonhos. As batalhas marcantes e os arcos de desenvolvimento de personagens são peças-chave que continuam a inspirar gerações de leitores de mangá e espectadores de anime.
+            </p>
+            <div class="post-actions">
+                <button class="btn btn-like" onclick="likePost(this)">
+                    ❤️ Curtir (<span class="like-count">0</span>)
+                </button>
+                <button class="btn btn-speak" onclick="speakText(this)">
+                    🔊 Ouvir Postagem
+                </button>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Desenvolvido por: <strong>Laksmi Ferreira Rocco</strong> | Turma: <strong>2B</strong></p>
+        <p>&copy; 2026 AniWorld - Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- INTERATIVIDADE (JAVASCRIPT) -->
+    <script>
+        // 1. Contador de Curtidas
+        function likePost(button) {
+            const countSpan = button.querySelector('.like-count');
+            let currentLikes = parseInt(countSpan.textContent);
+            countSpan.textContent = currentLikes + 1;
+        }
+
+        // 2. Alternar Modo Escuro (Dark Mode)
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // 3. Ajuste do Tamanho da Fonte
+        let currentFontSize = 16;
+        function changeFontSize(delta) {
+            currentFontSize += delta * 2;
+            if (currentFontSize < 12) currentFontSize = 12;
+            if (currentFontSize > 24) currentFontSize = 24;
+            
+            document.documentElement.style.setProperty('--font-base', `${currentFontSize}px`);
+        }
+
+        // 4. Leitor em Voz Alta (Síntese de Voz)
+        function speakText(button) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const postArticle = button.closest('.post');
+                const textToRead = postArticle.querySelector('.post-text').textContent;
+
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 1.0;
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Seu navegador não suporta a função de leitura em voz alta.");
+            }
+        }
+    </script>
+</body>
+          </html>
+          
